@@ -44,4 +44,9 @@ public class MainScreenController {
 
         return "mainscreen";
     }
+
+    @GetMapping("/about")
+    public String about() {
+        return "about";
+    }
 }
