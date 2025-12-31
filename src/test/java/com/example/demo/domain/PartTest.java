@@ -22,21 +22,23 @@ class PartTest {
     @Test
     void getId() {
         Long idValue = 4L;
+
         partIn.setId(idValue);
-        assertEquals(partIn.getId(), idValue);
+        assertEquals(idValue, partIn.getId());
 
         partOut.setId(idValue);
-        assertEquals(partOut.getId(), idValue);
+        assertEquals(idValue, partOut.getId());
     }
 
     @Test
     void setId() {
         Long idValue = 4L;
+
         partIn.setId(idValue);
-        assertEquals(partIn.getId(), idValue);
+        assertEquals(idValue, partIn.getId());
 
         partOut.setId(idValue);
-        assertEquals(partOut.getId(), idValue);
+        assertEquals(idValue, partOut.getId());
     }
 
     @Test
@@ -64,6 +66,7 @@ class PartTest {
     @Test
     void getPrice() {
         double price = 1.0;
+
         partIn.setPrice(price);
         assertEquals(price, partIn.getPrice());
 
@@ -74,6 +77,7 @@ class PartTest {
     @Test
     void setPrice() {
         double price = 1.0;
+
         partIn.setPrice(price);
         assertEquals(price, partIn.getPrice());
 
@@ -84,6 +88,7 @@ class PartTest {
     @Test
     void getInv() {
         int inv = 5;
+
         partIn.setInv(inv);
         assertEquals(inv, partIn.getInv());
 
@@ -94,6 +99,7 @@ class PartTest {
     @Test
     void setInv() {
         int inv = 5;
+
         partIn.setInv(inv);
         assertEquals(inv, partIn.getInv());
 
@@ -101,28 +107,28 @@ class PartTest {
         assertEquals(inv, partOut.getInv());
     }
 
-    // ✅ NEW TEST #1 (Rubric I): Minimum Inventory field
+    // Rubric: Unit tests for new min/max inventory fields
+
     @Test
-    void getMinInvAndSetMinInv() {
-        int minValue = 2;
+    void getAndSetMinInv() {
+        int min = 2;
 
-        partIn.setMinInv(minValue);
-        assertEquals(minValue, partIn.getMinInv());
+        partIn.setMinInv(min);
+        assertEquals(min, partIn.getMinInv());
 
-        partOut.setMinInv(minValue);
-        assertEquals(minValue, partOut.getMinInv());
+        partOut.setMinInv(min);
+        assertEquals(min, partOut.getMinInv());
     }
 
-    // ✅ NEW TEST #2 (Rubric I): Maximum Inventory field
     @Test
-    void getMaxInvAndSetMaxInv() {
-        int maxValue = 25;
+    void getAndSetMaxInv() {
+        int max = 25;
 
-        partIn.setMaxInv(maxValue);
-        assertEquals(maxValue, partIn.getMaxInv());
+        partIn.setMaxInv(max);
+        assertEquals(max, partIn.getMaxInv());
 
-        partOut.setMaxInv(maxValue);
-        assertEquals(maxValue, partOut.getMaxInv());
+        partOut.setMaxInv(max);
+        assertEquals(max, partOut.getMaxInv());
     }
 
     @Test
