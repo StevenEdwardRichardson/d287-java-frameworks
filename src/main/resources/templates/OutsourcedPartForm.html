@@ -11,42 +11,34 @@
 
 <form th:action="@{/showFormAddOutPart}" th:object="${outsourcedpart}" method="POST">
 
-    <!-- Hidden field for update -->
-    <p><input type="hidden" th:field="*{id}"/></p>
+    <input type="hidden" th:field="*{id}"/>
 
-    <p>
-        <input type="text" th:field="*{name}" placeholder="Name"
-               class="form-control mb-4 col-4"/>
+    <p><label>Name</label><br>
+        <input type="text" th:field="*{name}" class="form-control mb-4 col-4"/>
     </p>
 
-    <p>
-        <input type="text" th:field="*{price}" placeholder="Price"
-               class="form-control mb-4 col-4"/>
+    <p><label>Price</label><br>
+        <input type="text" th:field="*{price}" class="form-control mb-4 col-4"/>
     </p>
     <p th:if="${#fields.hasErrors('price')}" th:errors="*{price}">Price Error</p>
 
-    <p>
-        <input type="text" th:field="*{inv}" placeholder="Inventory"
-               class="form-control mb-4 col-4"/>
+    <p><label>Inventory</label><br>
+        <input type="text" th:field="*{inv}" class="form-control mb-4 col-4"/>
     </p>
     <p th:if="${#fields.hasErrors('inv')}" th:errors="*{inv}">Inventory Error</p>
 
-    <!-- NEW: Min/Max Inventory -->
-    <p>
-        <input type="text" th:field="*{minInv}" placeholder="Minimum Inventory"
-               class="form-control mb-4 col-4"/>
+    <p><label>Minimum Inventory</label><br>
+        <input type="text" th:field="*{minInv}" class="form-control mb-4 col-4"/>
     </p>
     <p th:if="${#fields.hasErrors('minInv')}" th:errors="*{minInv}">Min Inventory Error</p>
 
-    <p>
-        <input type="text" th:field="*{maxInv}" placeholder="Maximum Inventory"
-               class="form-control mb-4 col-4"/>
+    <p><label>Maximum Inventory</label><br>
+        <input type="text" th:field="*{maxInv}" class="form-control mb-4 col-4"/>
     </p>
     <p th:if="${#fields.hasErrors('maxInv')}" th:errors="*{maxInv}">Max Inventory Error</p>
 
-    <p>
-        <input type="text" th:field="*{companyName}" placeholder="Company Name"
-               class="form-control mb-4 col-4"/>
+    <p><label>Company Name</label><br>
+        <input type="text" th:field="*{companyName}" class="form-control mb-4 col-4"/>
     </p>
 
     <p><input type="submit" value="Submit"/></p>
