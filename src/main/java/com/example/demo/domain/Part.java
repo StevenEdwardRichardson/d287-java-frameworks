@@ -20,34 +20,72 @@ import java.util.Set;
 @DiscriminatorColumn(name="part_type",discriminatorType = DiscriminatorType.INTEGER)
 @Table(name="Parts")
 public abstract class Part implements Serializable {
+
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO)
     long id;
+
     String name;
+
     @Min(value = 0, message = "Price value must be positive")
     double price;
+
     @Min(value = 0, message = "Inventory value must be positive")
     int inv;
 
+    // G requirement: min/max inventory fields
+    @Min(value = 0, message = "Minimum inventory must be 0 or greater")
+    int minInv;
+
+    @Min(value = 0, message = "Maximum inventory must be 0 or greater")
+    int maxInv;
+
     @ManyToMany
-    @JoinTable(name="product_part", joinColumns = @JoinColumn(name="part_id"),
-            inverseJoinColumns=@JoinColumn(name="product_id"))
-    Set<Product> products= new HashSet<>();
+    @JoinTable(
+            name="product_part",
+            joinColumns = @JoinColumn(name="part_id"),
+            inverseJoinColumns=@JoinColumn(name="product_id")
+    )
+    Set<Product> products = new HashSet<>();
 
     public Part() {
     }
 
+    // Existing constructor updated to include min/max defaults
     public Part(String name, double price, int inv) {
         this.name = name;
         this.price = price;
         this.inv = inv;
+        this.minInv = 0;
+        this.maxInv = Integer.MAX_VALUE;
     }
 
+    // Existing constructor updated to include min/max defaults
     public Part(long id, String name, double price, int inv) {
         this.id = id;
         this.name = name;
         this.price = price;
         this.inv = inv;
+        this.minInv = 0;
+        this.maxInv = Integer.MAX_VALUE;
+    }
+
+    // Optional: explicit constructor including min/max (helpful for BootStrapData)
+    public Part(String name, double price, int inv, int minInv, int maxInv) {
+        this.name = name;
+        this.price = price;
+        this.inv = inv;
+        this.minInv = minInv;
+        this.maxInv = maxInv;
+    }
+
+    public Part(long id, String name, double price, int inv, int minInv, int maxInv) {
+        this.id = id;
+        this.name = name;
+        this.price = price;
+        this.inv = inv;
+        this.minInv = minInv;
+        this.maxInv = maxInv;
     }
 
     public long getId() {
@@ -82,6 +120,22 @@ public abstract class Part implements Serializable {
         this.inv = inv;
     }
 
+    public int getMinInv() {
+        return minInv;
+    }
+
+    public void setMinInv(int minInv) {
+        this.minInv = minInv;
+    }
+
+    public int getMaxInv() {
+        return maxInv;
+    }
+
+    public void setMaxInv(int maxInv) {
+        this.maxInv = maxInv;
+    }
+
     public Set<Product> getProducts() {
         return products;
     }
@@ -90,9 +144,10 @@ public abstract class Part implements Serializable {
         this.products = products;
     }
 
-    public String toString(){
+    public String toString() {
         return this.name;
     }
+
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;
