@@ -4,7 +4,6 @@
     <meta charset="UTF-8">
 
     <!-- Required meta tags -->
-    <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
     <!-- Bootstrap CSS -->
@@ -17,19 +16,33 @@
 
 <div class="container">
     <h1>JHS Pedals Inventory</h1>
+
+    <!-- Purchase success/failure message -->
+    <div th:if="${message}" class="alert alert-info" th:text="${message}"></div>
+
+    <!-- About navigation -->
     <a th:href="@{/about}" class="btn btn-secondary btn-sm mb-3">About</a>
+
     <hr>
+
+    <!-- PARTS SECTION -->
     <h2>Components / Parts</h2>
-    <form th:action="@{/mainscreen}">
-        Filter: <input type="text" name="partkeyword" id="partkeyword" size="50" th:value="${partkeyword}" required />
+
+    <form th:action="@{/mainscreen}" method="get">
+        Filter:
+        <input type="text" name="partkeyword" id="partkeyword" size="50"
+               th:value="${partkeyword}" />
         &nbsp;
         <input type="submit" value="Search" />
         &nbsp;
         <input type="button" value="Clear" id="btnClearPart" onclick="clearSearch()" />
     </form>
+
     <br><br>
+
     <a th:href="@{/showFormAddInPart}" class="btn btn-primary btn-sm mb-3">Add Inhouse Part</a>
     <a th:href="@{/showFormAddOutPart}" class="btn btn-primary btn-sm mb-3">Add Outsourced Part</a>
+
     <table class="table table-bordered table-striped">
         <thead class="thead-dark">
         <tr>
@@ -39,33 +52,49 @@
             <th>Action</th>
         </tr>
         </thead>
+
         <tbody>
         <tr th:each="tempPart : ${parts}">
             <td th:text="${tempPart.name}">1</td>
             <td th:text="${tempPart.price}">1</td>
             <td th:text="${tempPart.inv}">1</td>
-            <td><a th:href="@{/showPartFormForUpdate(partID=${tempPart.id})}" class="btn btn-primary btn-sm mb-3">Update</a>
-                <a th:href="@{/deletepart(partID=${tempPart.id})}" class="btn btn-primary btn-sm mb-3"
+            <td>
+                <a th:href="@{/showPartFormForUpdate(partID=${tempPart.id})}"
+                   class="btn btn-primary btn-sm mb-3">Update</a>
+
+                <a th:href="@{/deletepart(partID=${tempPart.id})}"
+                   class="btn btn-primary btn-sm mb-3"
                    onclick="if(!(confirm('Are you sure you want to delete this part?')))return false">Delete</a>
             </td>
         </tr>
         </tbody>
     </table>
+
+    <hr>
+
+    <!-- PRODUCTS SECTION -->
     <h2>Pedals</h2>
-    <form th:action="@{/mainscreen}">
-        Filter: <input type="text" name="productkeyword" id="productkeyword" size="50" th:value="${productkeyword}" required />
+
+    <form th:action="@{/mainscreen}" method="get">
+        Filter:
+        <input type="text" name="productkeyword" id="productkeyword" size="50"
+               th:value="${productkeyword}" />
         &nbsp;
         <input type="submit" value="Search" />
         &nbsp;
         <input type="button" value="Clear" id="btnClearProduct" onclick="clearSearch()" />
     </form>
+
     <script type="text/javascript">
         function clearSearch() {
             window.location = "[[@{/mainscreen}]]";
         }
     </script>
+
     <br><br>
+
     <a th:href="@{/showFormAddProduct}" class="btn btn-primary btn-sm mb-3">Add Product</a>
+
     <table class="table table-bordered table-striped">
         <thead class="thead-dark">
         <tr>
@@ -75,18 +104,29 @@
             <th>Action</th>
         </tr>
         </thead>
+
         <tbody>
         <tr th:each="tempProduct : ${products}">
             <td th:text="${tempProduct.name}">1</td>
             <td th:text="${tempProduct.price}">1</td>
             <td th:text="${tempProduct.inv}">1</td>
-            <td><a th:href="@{/showProductFormForUpdate(productID=${tempProduct.id})}" class="btn btn-primary btn-sm mb-3">Update</a>
-                <a th:href="@{/deleteproduct(productID=${tempProduct.id})}" class="btn btn-primary btn-sm mb-3"
+            <td>
+                <a th:href="@{/showProductFormForUpdate(productID=${tempProduct.id})}"
+                   class="btn btn-primary btn-sm mb-3">Update</a>
+
+                <a th:href="@{/deleteproduct(productID=${tempProduct.id})}"
+                   class="btn btn-primary btn-sm mb-3"
                    onclick="if(!(confirm('Are you sure you want to delete this product?')))return false">Delete</a>
+
+                <!-- Buy Now button (F requirement) -->
+                <a th:href="@{/buyProduct(productID=${tempProduct.id})}"
+                   class="btn btn-success btn-sm mb-3"
+                   onclick="if(!(confirm('Buy 1 of this pedal?')))return false">Buy Now</a>
             </td>
         </tr>
         </tbody>
     </table>
 </div>
+
 </body>
 </html>
