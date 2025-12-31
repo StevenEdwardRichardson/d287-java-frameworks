@@ -49,48 +49,98 @@ public class AddProductController {
     }
 
     @PostMapping("/showFormAddProduct")
-    public String submitForm(@Valid @ModelAttribute("product") Product product, BindingResult bindingResult, Model theModel) {
-        theModel.addAttribute("product", product);
+    public String submitForm(
+            @Valid @ModelAttribute("product") Product product,
+            BindingResult bindingResult,
+            Model theModel
+    ) {
+        ProductService productService = context.getBean(ProductServiceImpl.class);
 
-        if(bindingResult.hasErrors()){
-            ProductService productService = context.getBean(ProductServiceImpl.class);
-            Product product2 = new Product();
-            try {
-                product2 = productService.findById((int) product.getId());
-            } catch (Exception e) {
-                System.out.println("Error Message " + e.getMessage());
-            }
-            theModel.addAttribute("parts", partService.findAll());
-            List<Part>availParts=new ArrayList<>();
-            for(Part p: partService.findAll()){
-                if(!product2.getParts().contains(p))availParts.add(p);
-            }
-            theModel.addAttribute("availparts",availParts);
-            theModel.addAttribute("assparts",product2.getParts());
-            return "productForm";
+        // Determine if this is an update
+        Product existing = null;
+        if (product.getId() != 0) {
+            existing = productService.findById((int) product.getId());
         }
- //       theModel.addAttribute("assparts", assparts);
- //       this.product=product;
-//        product.getParts().addAll(assparts);
-        else {
-            ProductService repo = context.getBean(ProductServiceImpl.class);
-            if(product.getId()!=0) {
-                Product product2 = repo.findById((int) product.getId());
-                PartService partService1 = context.getBean(PartServiceImpl.class);
-                if(product.getInv()- product2.getInv()>0) {
-                    for (Part p : product2.getParts()) {
-                        int inv = p.getInv();
-                        p.setInv(inv - (product.getInv() - product2.getInv()));
-                        partService1.save(p);
+
+        // If updating inventory upward, ensure associated parts won't fall below their minimum
+        if (existing != null) {
+            int oldInv = existing.getInv();
+            int newInv = product.getInv();
+            int delta = newInv - oldInv;
+
+            if (delta > 0) {
+                for (Part p : existing.getParts()) {
+                    int projected = p.getInv() - delta;
+                    if (projected < p.getMinInv()) {
+                        bindingResult.rejectValue(
+                                "inv",
+                                "error.product",
+                                "Cannot increase product inventory by " + delta +
+                                        ". Part '" + p.getName() + "' would drop below its minimum (" +
+                                        p.getMinInv() + "). Current part inventory: " + p.getInv() + "."
+                        );
                     }
                 }
             }
-            else{
-                product.setInv(0);
+        }
+
+        // If errors exist (bean validation or our minInv check), re-render form with lists
+        if (bindingResult.hasErrors()) {
+            theModel.addAttribute("product", product);
+
+            // Keep associated parts from the existing product (most reliable)
+            List<Part> allParts = partService.findAll();
+            theModel.addAttribute("parts", allParts);
+
+            if (existing != null) {
+                theModel.addAttribute("assparts", existing.getParts());
+
+                List<Part> availParts = new ArrayList<>();
+                for (Part p : allParts) {
+                    if (!existing.getParts().contains(p)) {
+                        availParts.add(p);
+                    }
+                }
+                theModel.addAttribute("availparts", availParts);
+            } else {
+                // New product case: no associated parts yet
+                theModel.addAttribute("assparts", product.getParts());
+
+                List<Part> availParts = new ArrayList<>();
+                for (Part p : allParts) {
+                    if (!product.getParts().contains(p)) {
+                        availParts.add(p);
+                    }
+                }
+                theModel.addAttribute("availparts", availParts);
             }
-            repo.save(product);
+
+            return "productForm";
+        }
+
+        // No errors: apply inventory adjustment to parts only if product inventory increased
+        if (existing != null) {
+            int delta = product.getInv() - existing.getInv();
+            if (delta > 0) {
+                for (Part p : existing.getParts()) {
+                    p.setInv(p.getInv() - delta);
+                    partService.save(p);
+                }
+            }
+
+            // Preserve associations by updating the existing entity
+            existing.setName(product.getName());
+            existing.setPrice(product.getPrice());
+            existing.setInv(product.getInv());
+            productService.save(existing);
+
             return "confirmationaddproduct";
         }
+
+        // New product behavior (keep consistent with your existing project rules)
+        product.setInv(0);
+        productService.save(product);
+        return "confirmationaddproduct";
     }
 
     @GetMapping("/showProductFormForUpdate")
