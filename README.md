@@ -21,7 +21,7 @@ JHS Pedals — my fav guitar effects pedal company (Products = pedals; Parts = p
 **File(s):**
 - `src/main/resources/templates/about.html` (lines 1–200)
 - `src/main/java/com/example/demo/controllers/AboutController.java` (lines 1–120)
-- `src/main/resources/templates/mainscreen.html` (lines 1-132)  
+- `src/main/resources/templates/mainscreen.html` (lines 1-32)  
   **Change:** Added an About page describing JHS Pedals and added navigation links between the main screen and the About page.
 
 ---
@@ -46,7 +46,7 @@ JHS Pedals — my fav guitar effects pedal company (Products = pedals; Parts = p
 ## G. Modify parts to track minimum and maximum inventory (and rename persistent storage file)
 **Prompt:** Add min/max fields to the part entity; modify sample inventory to include min/max; update Inhouse/Outsourced part forms to set min/max; rename persistent storage file; enforce inventory between/at min and max.  
 **File(s):**
-- `src/main/java/com/example/demo/domain/Part.java` (lines 1–156)
+- `src/main/java/com/example/demo/domain/Part.java` (lines 1–56)
 - `src/main/java/com/example/demo/bootstrap/BootStrapData.java` (lines 1–93)
 - `src/main/resources/templates/InhousePartForm.html` (lines 1–50)
 - `src/main/resources/templates/OutsourcedPartForm.html` (lines 1–50)
@@ -92,3 +92,6 @@ JHS Pedals — my fav guitar effects pedal company (Products = pedals; Parts = p
 - `src/main/java/com/example/demo/domain/Part.java` (lines 1–56)
 - `src/main/java/com/example/demo/domain/Product.java` (lines 1–102)  
   **Change:** Removed unused validator source files and removed/update annotation/import references in the domain classes so the application compiles and tests run successfully.
+
+- 
+- // Build verification: mvn test (all tests passing)
