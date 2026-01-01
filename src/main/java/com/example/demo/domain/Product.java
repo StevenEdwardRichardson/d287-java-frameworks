@@ -1,35 +1,29 @@
 package com.example.demo.domain;
 
-import com.example.demo.validators.ValidEnufParts;
-import com.example.demo.validators.ValidProductPrice;
-
 import javax.persistence.*;
 import javax.validation.constraints.Min;
 import java.io.Serializable;
 import java.util.HashSet;
 import java.util.Set;
 
-/**
- *
- *
- *
- *
- */
 @Entity
 @Table(name="Products")
-@ValidProductPrice
-@ValidEnufParts
 public class Product implements Serializable {
+
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO)
     long id;
+
     String name;
+
     @Min(value = 0, message = "Price value must be positive")
     double price;
+
     @Min(value = 0, message = "Inventory value must be positive")
     int inv;
-    @ManyToMany(cascade=CascadeType.ALL, mappedBy = "products")
-    Set<Part> parts= new HashSet<>();
+
+    @ManyToMany(cascade = CascadeType.ALL, mappedBy = "products")
+    Set<Part> parts = new HashSet<>();
 
     public Product() {
     }
@@ -87,9 +81,10 @@ public class Product implements Serializable {
         this.parts = parts;
     }
 
-    public String toString(){
+    public String toString() {
         return this.name;
     }
+
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;
